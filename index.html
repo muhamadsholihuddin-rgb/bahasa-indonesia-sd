@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<meta name="description" content="Bahasa Indonesia SD: latihan IPA kelas 4, 5, dan 6 per topik dengan pembahasan dan analisis skor.">
+<title>Bahasa Indonesia SD — Membaca & Menulis Kelas 4-6</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--biru:#7c3aed;--biru-d:#5b21b6;--hijau:#16a34a;--soft:#ede9fe;--latar:#f5f3ff;--ink:#102a43;--muted:#526d82;--card:#fff;--ok:#15803d;--ok-bg:#dcfce7;--salah:#b91c1c;--salah-bg:#fee2e2;--kuning:#b45309;--kuning-bg:#fef3c7;--garis:#ddd6fe;--radius:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--ink);padding:0 14px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.5}
+header.appbar{position:sticky;top:0;z-index:20;background:var(--latar);padding:12px 0 8px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--biru);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+header.appbar h1{font-size:19px;margin:0;line-height:1.2}
+header.appbar p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.badge{margin-left:auto;flex:none;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--kuning-bg);color:var(--kuning);border:1px solid #fcd34d}
+.badge.penuh{background:var(--ok-bg);color:var(--ok);border-color:#86efac}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(2,132,199,.08);border:1px solid var(--garis)}
+.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:0 0 6px;font-size:15px}
+.note{font-size:13px;color:var(--muted);margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--biru);color:#fff;font-weight:700;border:none;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;min-height:48px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--biru-d);border:2px solid var(--soft)}
+.btn.lebar{width:100%}
+.tumpuk{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.kelas-row{display:flex;gap:8px;margin-top:10px}
+.kelas-btn{flex:1;padding:12px 6px;border-radius:12px;border:2px solid var(--soft);background:#fff;font-weight:800;font-size:16px;color:var(--biru-d);cursor:pointer;min-height:52px}
+.kelas-btn.aktif{background:var(--biru);color:#fff;border-color:var(--biru)}
+.topik{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--garis);border-radius:14px;padding:14px;cursor:pointer;margin-top:10px;box-shadow:0 3px 10px rgba(2,132,199,.06)}
+.topik .info{flex:1;min-width:0}.topik .nama{font-weight:700;font-size:16px}.topik .meta{font-size:12px;color:var(--muted)}
+.chip{flex:none;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.chip.gratis{background:var(--ok-bg);color:var(--ok)}.chip.kunci{background:var(--kuning-bg);color:var(--kuning)}
+.bar{height:10px;background:#ede9fe;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--biru);border-radius:99px}
+.bar.ok>i{background:var(--ok)}.bar.warn>i{background:#d97706}.bar.low>i{background:var(--salah)}
+.soal-teks{font-size:19px;font-weight:600}
+.opsi{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--garis);border-radius:12px;padding:14px;margin-top:8px;font-size:17px;cursor:pointer;min-height:52px}
+.opsi.benar{border-color:var(--ok);background:var(--ok-bg)}
+.opsi.salah{border-color:var(--salah);background:var(--salah-bg)}
+.opsi:disabled{cursor:default}
+.pembahasan{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--garis);font-size:15px}
+input.kode{width:100%;padding:13px;border:2px solid var(--garis);border-radius:12px;font-size:16px;text-transform:uppercase}
+.skor-besar{font-size:40px;font-weight:800;text-align:center;color:var(--biru-d)}
+.bintang{text-align:center;font-size:26px;letter-spacing:4px}
+.fakta{background:#ecfeff;border:1px solid #a5f3fc;border-radius:12px;padding:12px;font-size:14px}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="logo">BI</div>
+  <div><h1>Bahasa Indonesia SD</h1><p>Latihan membaca & menulis kelas 4, 5, dan 6</p></div>
+  <span class="badge" id="badge">Demo Gratis</span>
+</header>
+<main id="app"></main>
+<footer>Toko Aplikasi Edukasi AwwanMahda • Latihan Bahasa Indonesia per topik dengan pembahasan.</footer>
+<script>
+"use strict";
+const DATA = {"soal": [{"kelas": 4, "topik": "Membaca Pemahaman", "soal": "Rina menanam cabai di pot. Setiap pagi ia menyiramnya. Setelah sebulan, cabai itu berbuah. Kegiatan yang dilakukan Rina setiap pagi adalah …", "pilihan": ["Menyiram cabai", "Menanam pot", "Memetik buah", "Membeli cabai"], "jawaban": 0, "pembahasan": "Teks menyebut Rina menyiram cabai setiap pagi.", "id": "B001"}, {"kelas": 4, "topik": "Membaca Pemahaman", "soal": "Ide pokok paragraf: 'Budi rajin membaca buku. Ia membaca sebelum tidur. Ia juga membaca di perpustakaan.' adalah …", "pilihan": ["Budi tidur", "Budi rajin membaca buku", "Budi ke perpustakaan saja", "Buku Budi banyak"], "jawaban": 1, "pembahasan": "Ide pokok adalah gagasan utama: Budi rajin membaca buku.", "id": "B002"}, {"kelas": 4, "topik": "Membaca Pemahaman", "soal": "Tokoh utama cerita adalah …", "pilihan": ["Tokoh yang muncul sekali", "Penulis cerita", "Tokoh yang paling sering diceritakan", "Pembaca cerita"], "jawaban": 2, "pembahasan": "Tokoh utama adalah tokoh yang paling banyak diceritakan.", "id": "B003"}, {"kelas": 4, "topik": "Membaca Pemahaman", "soal": "Latar tempat adalah …", "pilihan": ["Waktu cerita", "Sifat tokoh", "Akhir cerita", "Tempat terjadinya cerita"], "jawaban": 3, "pembahasan": "Latar tempat menunjukkan di mana cerita terjadi.", "id": "B004"}, {"kelas": 4, "topik": "Membaca Pemahaman", "soal": "Amanat cerita adalah …", "pilihan": ["Pesan yang dapat diambil dari cerita", "Judul cerita", "Nama tokoh", "Jumlah halaman"], "jawaban": 0, "pembahasan": "Amanat adalah pesan moral dari cerita.", "id": "B005"}, {"kelas": 4, "topik": "Kosakata & Makna Kata", "soal": "Sinonim kata 'senang' adalah …", "pilihan": ["Sedih", "Gembira", "Marah", "Takut"], "jawaban": 1, "pembahasan": "Senang bersinonim dengan gembira.", "id": "B006"}, {"kelas": 4, "topik": "Kosakata & Makna Kata", "soal": "Antonim kata 'besar' adalah …", "pilihan": ["Luas", "Tinggi", "Kecil", "Panjang"], "jawaban": 2, "pembahasan": "Lawan kata besar adalah kecil.", "id": "B007"}, {"kelas": 4, "topik": "Kosakata & Makna Kata", "soal": "Makna kata 'rajin' adalah …", "pilihan": ["Suka tidur", "Sering marah", "Cepat lupa", "Suka bekerja dan tidak malas"], "jawaban": 3, "pembahasan": "Rajin berarti suka bekerja dan tidak malas.", "id": "B008"}, {"kelas": 4, "topik": "Kosakata & Makna Kata", "soal": "Kata 'perpustakaan' berarti …", "pilihan": ["Tempat menyimpan dan meminjam buku", "Tempat berjualan", "Tempat bermain bola", "Tempat memasak"], "jawaban": 0, "pembahasan": "Perpustakaan adalah tempat buku disimpan dan dipinjam.", "id": "B009"}, {"kelas": 4, "topik": "Kosakata & Makna Kata", "soal": "Sinonim kata 'cepat' adalah …", "pilihan": ["Lambat", "Lekas", "Pelan", "Lama"], "jawaban": 1, "pembahasan": "Cepat bersinonim dengan lekas.", "id": "B010"}, {"kelas": 4, "topik": "Kalimat & Tanda Baca", "soal": "Kalimat tanya yang benar adalah …", "pilihan": ["Kapan kamu berangkat sekolah.", "Kapan kamu berangkat sekolah!", "Kapan kamu berangkat sekolah?", "Kapan kamu berangkat sekolah,"], "jawaban": 2, "pembahasan": "Kalimat tanya diakhiri tanda tanya (?).", "id": "B011"}, {"kelas": 4, "topik": "Kalimat & Tanda Baca", "soal": "Tanda baca untuk mengakhiri kalimat perintah yang tegas adalah …", "pilihan": ["Tanda titik (.) saja selalu", "Tanda koma (,)", "Tanda tanya (?) ", "Tanda seru (!)"], "jawaban": 3, "pembahasan": "Kalimat perintah tegas dapat diakhiri tanda seru.", "id": "B012"}, {"kelas": 4, "topik": "Kalimat & Tanda Baca", "soal": "Penulisan nama orang yang benar adalah …", "pilihan": ["Siti Aminah", "siti aminah", "SITI AMINAH semua kecil", "siti Aminah"], "jawaban": 0, "pembahasan": "Nama orang ditulis dengan huruf kapital di awal kata.", "id": "B013"}, {"kelas": 4, "topik": "Kalimat & Tanda Baca", "soal": "Kalimat berikut yang menggunakan huruf kapital dengan benar adalah …", "pilihan": ["kemarin, budi pergi ke kediri.", "Kemarin, Budi pergi ke Kediri.", "Kemarin, budi pergi ke Kediri.", "Kemarin, Budi pergi ke kediri."], "jawaban": 1, "pembahasan": "Awal kalimat dan nama kota ditulis kapital.", "id": "B014"}, {"kelas": 4, "topik": "Kalimat & Tanda Baca", "soal": "Fungsi tanda koma (,) adalah …", "pilihan": ["Mengakhiri kalimat", "Menandai pertanyaan", "Memisahkan bagian kalimat agar jelas", "Menandai seruan"], "jawaban": 2, "pembahasan": "Tanda koma memisahkan bagian-bagian dalam kalimat.", "id": "B015"}, {"kelas": 4, "topik": "Paragraf Sederhana", "soal": "Paragraf adalah …", "pilihan": ["Satu kata saja", "Judul buku", "Satu huruf", "Kumpulan kalimat yang saling berhubungan"], "jawaban": 3, "pembahasan": "Paragraf terdiri atas kalimat-kalimat yang berhubungan.", "id": "B016"}, {"kelas": 4, "topik": "Paragraf Sederhana", "soal": "Kalimat utama biasanya berisi …", "pilihan": ["Ide pokok paragraf", "Contoh saja", "Penutup saja", "Judul saja"], "jawaban": 0, "pembahasan": "Kalimat utama berisi ide pokok.", "id": "B017"}, {"kelas": 4, "topik": "Paragraf Sederhana", "soal": "Kalimat penjelas berfungsi untuk …", "pilihan": ["Mengganti judul", "Menjelaskan kalimat utama", "Menghapus ide pokok", "Menutup buku"], "jawaban": 1, "pembahasan": "Kalimat penjelas memberi rincian tentang ide pokok.", "id": "B018"}, {"kelas": 4, "topik": "Paragraf Sederhana", "soal": "Paragraf yang baik harus …", "pilihan": ["Acak", "Tanpa tanda baca", "Padu dan runtut", "Sangat panjang selalu"], "jawaban": 2, "pembahasan": "Paragraf yang baik padu, runtut, dan jelas.", "id": "B019"}, {"kelas": 4, "topik": "Paragraf Sederhana", "soal": "Urutan yang runtut untuk menceritakan pagi hari adalah …", "pilihan": ["Berangkat, bangun, mandi, sarapan", "Sarapan, berangkat, bangun, mandi", "Mandi, berangkat, bangun, sarapan", "Bangun, mandi, sarapan, berangkat"], "jawaban": 3, "pembahasan": "Urutan runtut mengikuti waktu kejadian.", "id": "B020"}, {"kelas": 4, "topik": "Menulis Cerita Pendek", "soal": "Awal cerita biasanya berisi …", "pilihan": ["Pengenalan tokoh dan tempat", "Akhir masalah", "Kesimpulan saja", "Daftar isi"], "jawaban": 0, "pembahasan": "Awal cerita mengenalkan tokoh, tempat, dan waktu.", "id": "B021"}, {"kelas": 4, "topik": "Menulis Cerita Pendek", "soal": "Bagian tengah cerita berisi …", "pilihan": ["Judul saja", "Peristiwa atau masalah tokoh", "Nama penulis", "Daftar pustaka"], "jawaban": 1, "pembahasan": "Bagian tengah berisi rangkaian peristiwa.", "id": "B022"}, {"kelas": 4, "topik": "Menulis Cerita Pendek", "soal": "Akhir cerita berisi …", "pilihan": ["Pengenalan tokoh saja", "Judul", "Penyelesaian masalah", "Kata pengantar"], "jawaban": 2, "pembahasan": "Akhir cerita menyelesaikan masalah tokoh.", "id": "B023"}, {"kelas": 4, "topik": "Menulis Cerita Pendek", "soal": "Cerita yang baik memiliki …", "pilihan": ["Tokoh tanpa nama selalu", "Tanpa akhir", "Tanpa latar", "Alur yang jelas"], "jawaban": 3, "pembahasan": "Cerita yang baik alurnya jelas dari awal sampai akhir.", "id": "B024"}, {"kelas": 4, "topik": "Menulis Cerita Pendek", "soal": "Kata penghubung urutan yang tepat adalah …", "pilihan": ["Kemudian", "Tetapi selalu di awal judul", "Karena di akhir tanpa alasan", "Atau tanpa pilihan"], "jawaban": 0, "pembahasan": "Kata 'kemudian' menunjukkan urutan peristiwa.", "id": "B025"}, {"kelas": 4, "topik": "Puisi & Pantun Anak", "soal": "Pantun terdiri atas …", "pilihan": ["2 baris", "4 baris", "3 baris", "6 baris"], "jawaban": 1, "pembahasan": "Pantun umumnya terdiri atas 4 baris.", "id": "B026"}, {"kelas": 4, "topik": "Puisi & Pantun Anak", "soal": "Baris 1 dan 2 pantun disebut …", "pilihan": ["Isi", "Judul", "Sampiran", "Rima"], "jawaban": 2, "pembahasan": "Dua baris pertama pantun adalah sampiran.", "id": "B027"}, {"kelas": 4, "topik": "Puisi & Pantun Anak", "soal": "Baris 3 dan 4 pantun disebut …", "pilihan": ["Sampiran", "Judul", "Penutup buku", "Isi"], "jawaban": 3, "pembahasan": "Dua baris terakhir pantun adalah isi.", "id": "B028"}, {"kelas": 4, "topik": "Puisi & Pantun Anak", "soal": "Puisi anak biasanya menggunakan bahasa yang …", "pilihan": ["Indah dan sederhana", "Sulit semua", "Tanpa makna", "Hanya angka"], "jawaban": 0, "pembahasan": "Puisi anak bahasanya indah dan mudah dipahami.", "id": "B029"}, {"kelas": 4, "topik": "Puisi & Pantun Anak", "soal": "Rima adalah …", "pilihan": ["Jumlah kata", "Persamaan bunyi akhir baris", "Judul puisi", "Nama penyair"], "jawaban": 1, "pembahasan": "Rima adalah persamaan bunyi di akhir baris.", "id": "B030"}, {"kelas": 5, "topik": "Membaca Teks Informasi", "soal": "Teks informasi bertujuan untuk …", "pilihan": ["Menghibur saja", "Menjual barang saja", "Memberikan pengetahuan kepada pembaca", "Membuat puisi"], "jawaban": 2, "pembahasan": "Teks informasi memberi pengetahuan dan fakta.", "id": "B031"}, {"kelas": 5, "topik": "Membaca Teks Informasi", "soal": "Informasi penting dalam teks dapat ditemukan dengan …", "pilihan": ["Membaca judul saja", "Melewati semua paragraf", "Menebak", "Membaca dengan teliti dan mencatat hal pokok"], "jawaban": 3, "pembahasan": "Baca teliti dan catat hal-hal pokok.", "id": "B032"}, {"kelas": 5, "topik": "Membaca Teks Informasi", "soal": "Kesimpulan teks adalah …", "pilihan": ["Ringkasan isi teks secara singkat", "Judul teks", "Kata pertama teks", "Nama penulis saja"], "jawaban": 0, "pembahasan": "Kesimpulan merangkum isi teks.", "id": "B033"}, {"kelas": 5, "topik": "Membaca Teks Informasi", "soal": "Fakta adalah …", "pilihan": ["Pendapat pribadi", "Hal yang benar-benar terjadi dan dapat dibuktikan", "Cerita khayalan", "Dugaan"], "jawaban": 1, "pembahasan": "Fakta dapat dibuktikan kebenarannya.", "id": "B034"}, {"kelas": 5, "topik": "Membaca Teks Informasi", "soal": "Opini adalah …", "pilihan": ["Data resmi", "Peristiwa terbukti", "Pendapat atau tanggapan seseorang", "Angka hasil ukur"], "jawaban": 2, "pembahasan": "Opini adalah pendapat seseorang.", "id": "B035"}, {"kelas": 5, "topik": "Makna Kata & Ungkapan", "soal": "Ungkapan 'panjang tangan' berarti …", "pilihan": ["Tangannya panjang", "Rajin bekerja", "Suka memberi", "Suka mencuri"], "jawaban": 3, "pembahasan": "Panjang tangan adalah ungkapan untuk suka mencuri.", "id": "B036"}, {"kelas": 5, "topik": "Makna Kata & Ungkapan", "soal": "Makna kata 'hemat' adalah …", "pilihan": ["Tidak boros", "Suka menghamburkan", "Selalu membeli", "Tidak peduli"], "jawaban": 0, "pembahasan": "Hemat berarti tidak boros.", "id": "B037"}, {"kelas": 5, "topik": "Makna Kata & Ungkapan", "soal": "Sinonim kata 'bahagia' adalah …", "pilihan": ["Sedih", "Senang", "Kecewa", "Marah"], "jawaban": 1, "pembahasan": "Bahagia bersinonim dengan senang.", "id": "B038"}, {"kelas": 5, "topik": "Makna Kata & Ungkapan", "soal": "Antonim kata 'jujur' adalah …", "pilihan": ["Benar", "Setia", "Bohong", "Rajin"], "jawaban": 2, "pembahasan": "Lawan kata jujur adalah bohong atau dusta.", "id": "B039"}, {"kelas": 5, "topik": "Makna Kata & Ungkapan", "soal": "Kata 'berani' berarti …", "pilihan": ["Selalu diam", "Suka menangis", "Mudah menyerah", "Tidak takut menghadapi bahaya"], "jawaban": 3, "pembahasan": "Berani berarti tidak takut menghadapi bahaya.", "id": "B040"}, {"kelas": 5, "topik": "Kalimat Efektif", "soal": "Kalimat efektif adalah kalimat yang …", "pilihan": ["Jelas, singkat, dan mudah dipahami", "Panjang dan berbelit", "Tanpa subjek selalu", "Tanpa tanda baca"], "jawaban": 0, "pembahasan": "Kalimat efektif jelas dan tidak berbelit.", "id": "B041"}, {"kelas": 5, "topik": "Kalimat Efektif", "soal": "Kalimat yang efektif adalah …", "pilihan": ["Ibu memasak nasi di dapur untuk dimasak.", "Ibu memasak nasi di dapur.", "Nasi dimasak ibu di dapur memasak.", "Di dapur ibu nasi memasak ibu."], "jawaban": 1, "pembahasan": "Kalimat itu jelas dan tidak berlebihan.", "id": "B042"}, {"kelas": 5, "topik": "Kalimat Efektif", "soal": "Kata yang berlebihan dalam kalimat 'Para siswa-siswa belajar' adalah …", "pilihan": ["Siswa", "Belajar", "Pengulangan 'para' dan 'siswa-siswa'", "Tidak ada"], "jawaban": 2, "pembahasan": "Para sudah menunjukkan jamak, jadi siswa-siswa berlebihan.", "id": "B043"}, {"kelas": 5, "topik": "Kalimat Efektif", "soal": "Subjek kalimat 'Adik bermain bola' adalah …", "pilihan": ["Bermain", "Bola", "Bermain bola", "Adik"], "jawaban": 3, "pembahasan": "Subjek adalah pelaku, yaitu Adik.", "id": "B044"}, {"kelas": 5, "topik": "Kalimat Efektif", "soal": "Predikat kalimat 'Ayah membaca koran' adalah …", "pilihan": ["Membaca", "Ayah", "Koran", "Ayah membaca koran"], "jawaban": 0, "pembahasan": "Predikat adalah kata kerja membaca.", "id": "B045"}, {"kelas": 5, "topik": "Paragraf & Ide Pokok", "soal": "Ide pokok terletak di …", "pilihan": ["Setiap kata", "Kalimat utama", "Judul saja", "Tanda baca"], "jawaban": 1, "pembahasan": "Ide pokok terdapat dalam kalimat utama.", "id": "B046"}, {"kelas": 5, "topik": "Paragraf & Ide Pokok", "soal": "Paragraf deduktif adalah paragraf yang kalimat utamanya di …", "pilihan": ["Akhir paragraf", "Tengah saja selalu", "Awal paragraf", "Tidak ada"], "jawaban": 2, "pembahasan": "Deduktif: kalimat utama di awal.", "id": "B047"}, {"kelas": 5, "topik": "Paragraf & Ide Pokok", "soal": "Paragraf induktif kalimat utamanya di …", "pilihan": ["Awal paragraf", "Judul", "Tidak ada", "Akhir paragraf"], "jawaban": 3, "pembahasan": "Induktif: kalimat utama di akhir.", "id": "B048"}, {"kelas": 5, "topik": "Paragraf & Ide Pokok", "soal": "Kalimat penjelas yang baik harus …", "pilihan": ["Sesuai dengan ide pokok", "Melenceng dari topik", "Mengulang judul", "Tanpa hubungan"], "jawaban": 0, "pembahasan": "Penjelas harus mendukung ide pokok.", "id": "B049"}, {"kelas": 5, "topik": "Paragraf & Ide Pokok", "soal": "Cara menemukan ide pokok adalah …", "pilihan": ["Membaca kata terakhir saja", "Membaca seluruh paragraf lalu mencari gagasan utama", "Melihat gambar saja", "Menebak judul"], "jawaban": 1, "pembahasan": "Baca seluruh paragraf dan cari gagasan utamanya.", "id": "B050"}, {"kelas": 5, "topik": "Menulis Karangan", "soal": "Langkah pertama menulis karangan adalah …", "pilihan": ["Menulis kesimpulan dulu", "Mencetak karangan", "Menentukan tema", "Menghapus semua"], "jawaban": 2, "pembahasan": "Tentukan tema sebelum menulis.", "id": "B051"}, {"kelas": 5, "topik": "Menulis Karangan", "soal": "Kerangka karangan berguna untuk …", "pilihan": ["Memperpanjang karangan tanpa arah", "Mengganti judul", "Menghapus paragraf", "Mengatur urutan isi karangan"], "jawaban": 3, "pembahasan": "Kerangka membantu urutan isi tetap runtut.", "id": "B052"}, {"kelas": 5, "topik": "Menulis Karangan", "soal": "Karangan narasi menceritakan …", "pilihan": ["Peristiwa secara berurutan", "Data angka saja", "Petunjuk alat", "Daftar belanja"], "jawaban": 0, "pembahasan": "Narasi menceritakan peristiwa.", "id": "B053"}, {"kelas": 5, "topik": "Menulis Karangan", "soal": "Karangan deskripsi menggambarkan …", "pilihan": ["Urutan langkah saja", "Keadaan atau suasana secara rinci", "Angka saja", "Judul saja"], "jawaban": 1, "pembahasan": "Deskripsi menggambarkan sesuatu secara rinci.", "id": "B054"}, {"kelas": 5, "topik": "Menulis Karangan", "soal": "Penutup karangan berisi …", "pilihan": ["Judul saja", "Daftar isi", "Kesimpulan atau pesan akhir", "Nama pembaca"], "jawaban": 2, "pembahasan": "Penutup berisi kesimpulan.", "id": "B055"}, {"kelas": 5, "topik": "Surat & Pengumuman", "soal": "Surat pribadi biasanya ditujukan kepada …", "pilihan": ["Pejabat resmi saja", "Perusahaan", "Pemerintah", "Keluarga atau teman"], "jawaban": 3, "pembahasan": "Surat pribadi untuk keluarga atau teman.", "id": "B056"}, {"kelas": 5, "topik": "Surat & Pengumuman", "soal": "Bagian surat yang berisi isi surat adalah …", "pilihan": ["Badan surat", "Kop surat", "Tanda tangan saja", "Amplop"], "jawaban": 0, "pembahasan": "Isi surat ada di badan surat.", "id": "B057"}, {"kelas": 5, "topik": "Surat & Pengumuman", "soal": "Pengumuman harus berisi …", "pilihan": ["Rahasia pribadi", "Informasi yang jelas untuk banyak orang", "Cerita khayalan", "Puisi"], "jawaban": 1, "pembahasan": "Pengumuman menyampaikan informasi jelas.", "id": "B058"}, {"kelas": 5, "topik": "Surat & Pengumuman", "soal": "Pengumuman yang baik mencantumkan …", "pilihan": ["Hanya judul", "Hanya nama", "Waktu, tempat, dan isi informasi", "Tanpa tanggal"], "jawaban": 2, "pembahasan": "Pengumuman perlu waktu, tempat, dan isi.", "id": "B059"}, {"kelas": 5, "topik": "Surat & Pengumuman", "soal": "Salam pembuka surat contohnya …", "pilihan": ["Hormat saya di awal", "Tanda tangan", "Alamat pengirim", "Assalamualaikum warahmatullahi wabarakatuh"], "jawaban": 3, "pembahasan": "Salam pembuka mengawali surat.", "id": "B060"}, {"kelas": 6, "topik": "Membaca Kritis", "soal": "Membaca kritis berarti …", "pilihan": ["Membaca dengan menilai isi dan kebenarannya", "Membaca cepat tanpa paham", "Membaca judul saja", "Menghafal semua kata"], "jawaban": 0, "pembahasan": "Membaca kritis menilai isi teks.", "id": "B061"}, {"kelas": 6, "topik": "Membaca Kritis", "soal": "Pertanyaan 'mengapa' digunakan untuk menanyakan …", "pilihan": ["Tempat", "Alasan", "Waktu", "Jumlah"], "jawaban": 1, "pembahasan": "Mengapa menanyakan alasan.", "id": "B062"}, {"kelas": 6, "topik": "Membaca Kritis", "soal": "Tanggapan terhadap teks harus …", "pilihan": ["Marah-marah", "Tanpa alasan", "Disampaikan dengan sopan dan beralasan", "Menyerang penulis"], "jawaban": 2, "pembahasan": "Tanggapan disampaikan sopan dan beralasan.", "id": "B063"}, {"kelas": 6, "topik": "Membaca Kritis", "soal": "Ringkasan dibuat dengan …", "pilihan": ["Menyalin semua teks", "Menambah cerita baru", "Menghapus judul saja", "Menuliskan pokok-pokok isi secara singkat"], "jawaban": 3, "pembahasan": "Ringkasan berisi pokok isi secara singkat.", "id": "B064"}, {"kelas": 6, "topik": "Membaca Kritis", "soal": "Sumber informasi yang dapat dipercaya contohnya …", "pilihan": ["Buku pelajaran dan situs resmi", "Kabar tanpa sumber", "Tebakan teman", "Judul saja"], "jawaban": 0, "pembahasan": "Sumber resmi lebih dapat dipercaya.", "id": "B065"}, {"kelas": 6, "topik": "Kosakata Baku & Ejaan", "soal": "Kata baku dari 'apotik' adalah …", "pilihan": ["Apotik", "Apotek", "Apoteg", "Apotikk"], "jawaban": 1, "pembahasan": "Kata baku yang benar adalah apotek.", "id": "B066"}, {"kelas": 6, "topik": "Kosakata Baku & Ejaan", "soal": "Kata baku dari 'ijin' adalah …", "pilihan": ["Ijin", "Ijen", "Izin", "Izinn"], "jawaban": 2, "pembahasan": "Kata baku yang benar adalah izin.", "id": "B067"}, {"kelas": 6, "topik": "Kosakata Baku & Ejaan", "soal": "Penulisan yang benar adalah …", "pilihan": ["Dirumah untuk tempat", "Di-rumah", "Dirumah saja selalu", "Di rumah"], "jawaban": 3, "pembahasan": "Kata depan 'di' untuk tempat ditulis terpisah.", "id": "B068"}, {"kelas": 6, "topik": "Kosakata Baku & Ejaan", "soal": "Penulisan 'di' sebagai awalan yang benar adalah …", "pilihan": ["Dimakan", "Di makan", "Di-makan", "Dimakan terpisah"], "jawaban": 0, "pembahasan": "Awalan di- ditulis serangkai.", "id": "B069"}, {"kelas": 6, "topik": "Kosakata Baku & Ejaan", "soal": "Huruf kapital dipakai untuk …", "pilihan": ["Semua kata", "Awal kalimat dan nama diri", "Kata kerja saja", "Tanda baca"], "jawaban": 1, "pembahasan": "Kapital untuk awal kalimat dan nama diri.", "id": "B070"}, {"kelas": 6, "topik": "Struktur Teks & Wacana", "soal": "Struktur teks laporan hasil observasi diawali dengan …", "pilihan": ["Kesimpulan saja", "Daftar isi", "Pernyataan umum", "Sampiran"], "jawaban": 2, "pembahasan": "Laporan observasi diawali pernyataan umum.", "id": "B071"}, {"kelas": 6, "topik": "Struktur Teks & Wacana", "soal": "Teks eksplanasi menjelaskan …", "pilihan": ["Cerita tokoh", "Puisi", "Pantun", "Proses terjadinya suatu peristiwa"], "jawaban": 3, "pembahasan": "Eksplanasi menjelaskan proses peristiwa.", "id": "B072"}, {"kelas": 6, "topik": "Struktur Teks & Wacana", "soal": "Teks prosedur berisi …", "pilihan": ["Langkah-langkah melakukan sesuatu", "Cerita khayalan", "Pantun", "Puisi"], "jawaban": 0, "pembahasan": "Prosedur berisi langkah-langkah.", "id": "B073"}, {"kelas": 6, "topik": "Struktur Teks & Wacana", "soal": "Kata penghubung sebab-akibat contohnya …", "pilihan": ["Kemudian", "Karena", "Lalu", "Setelah itu"], "jawaban": 1, "pembahasan": "Karena menunjukkan sebab.", "id": "B074"}, {"kelas": 6, "topik": "Struktur Teks & Wacana", "soal": "Kata penghubung urutan contohnya …", "pilihan": ["Karena", "Tetapi", "Pertama, kemudian, akhirnya", "Namun"], "jawaban": 2, "pembahasan": "Kata urutan menunjukkan tahapan.", "id": "B075"}, {"kelas": 6, "topik": "Menulis Esai Sederhana", "soal": "Esai sederhana berisi …", "pilihan": ["Hanya judul", "Hanya daftar nama", "Tanpa pendapat", "Pendapat penulis dengan alasan"], "jawaban": 3, "pembahasan": "Esai berisi pendapat yang didukung alasan.", "id": "B076"}, {"kelas": 6, "topik": "Menulis Esai Sederhana", "soal": "Argumen yang kuat didukung oleh …", "pilihan": ["Fakta dan contoh yang sesuai", "Tebakan", "Kemarahan", "Pengulangan kata"], "jawaban": 0, "pembahasan": "Argumen kuat didukung fakta.", "id": "B077"}, {"kelas": 6, "topik": "Menulis Esai Sederhana", "soal": "Paragraf pembuka esai berisi …", "pilihan": ["Kesimpulan akhir", "Pengantar topik", "Daftar pustaka", "Tanda tangan"], "jawaban": 1, "pembahasan": "Pembuka mengenalkan topik.", "id": "B078"}, {"kelas": 6, "topik": "Menulis Esai Sederhana", "soal": "Paragraf isi esai berisi …", "pilihan": ["Judul saja", "Salam penutup", "Penjelasan dan alasan", "Nama penulis"], "jawaban": 2, "pembahasan": "Isi berisi penjelasan.", "id": "B079"}, {"kelas": 6, "topik": "Menulis Esai Sederhana", "soal": "Kesimpulan esai berisi …", "pilihan": ["Topik baru", "Judul baru", "Pertanyaan tanpa jawab", "Penegasan pendapat penulis"], "jawaban": 3, "pembahasan": "Kesimpulan menegaskan pendapat.", "id": "B080"}, {"kelas": 6, "topik": "Sastra: Cerpen & Drama", "soal": "Unsur intrinsik cerpen meliputi …", "pilihan": ["Tokoh, alur, latar, tema", "Harga buku", "Warna sampul", "Jumlah halaman saja"], "jawaban": 0, "pembahasan": "Unsur intrinsik meliputi tokoh, alur, latar, tema.", "id": "B081"}, {"kelas": 6, "topik": "Sastra: Cerpen & Drama", "soal": "Alur maju adalah alur yang …", "pilihan": ["Mundur ke masa lalu", "Berurutan dari awal ke akhir", "Acak", "Tanpa akhir"], "jawaban": 1, "pembahasan": "Alur maju berurutan ke depan.", "id": "B082"}, {"kelas": 6, "topik": "Sastra: Cerpen & Drama", "soal": "Dialog dalam drama berfungsi untuk …", "pilihan": ["Menghias halaman", "Mengganti judul", "Menunjukkan percakapan tokoh", "Menambah halaman"], "jawaban": 2, "pembahasan": "Dialog adalah percakapan tokoh.", "id": "B083"}, {"kelas": 6, "topik": "Sastra: Cerpen & Drama", "soal": "Tema cerita adalah …", "pilihan": ["Nama tokoh", "Tempat cerita", "Akhir cerita", "Gagasan utama cerita"], "jawaban": 3, "pembahasan": "Tema adalah gagasan utama.", "id": "B084"}, {"kelas": 6, "topik": "Sastra: Cerpen & Drama", "soal": "Watak tokoh dapat diketahui dari …", "pilihan": ["Ucapan dan tindakannya", "Warna baju saja", "Judul saja", "Nama penulis"], "jawaban": 0, "pembahasan": "Watak terlihat dari ucapan dan tindakan.", "id": "B085"}, {"kelas": 6, "topik": "Presentasi & Berbicara", "soal": "Saat presentasi, pembicara sebaiknya …", "pilihan": ["Berbisik", "Berbicara jelas dan percaya diri", "Membaca tanpa melihat pendengar", "Terburu-buru"], "jawaban": 1, "pembahasan": "Presentasi perlu suara jelas dan percaya diri.", "id": "B086"}, {"kelas": 6, "topik": "Presentasi & Berbicara", "soal": "Bahasa yang sopan saat bertanya adalah …", "pilihan": ["Hei, jawab!", "Cepat jawab!", "Mohon izin bertanya, Bu.", "Tidak usah jawab."], "jawaban": 2, "pembahasan": "Bertanya dengan sopan.", "id": "B087"}, {"kelas": 6, "topik": "Presentasi & Berbicara", "soal": "Kesimpulan presentasi disampaikan di …", "pilihan": ["Awal saja", "Judul saja", "Tidak disampaikan", "Akhir presentasi"], "jawaban": 3, "pembahasan": "Kesimpulan di akhir.", "id": "B088"}, {"kelas": 6, "topik": "Presentasi & Berbicara", "soal": "Media presentasi berguna untuk …", "pilihan": ["Membantu pendengar memahami materi", "Mengganggu", "Mengganti pembicara", "Menambah kebingungan"], "jawaban": 0, "pembahasan": "Media membantu pemahaman.", "id": "B089"}, {"kelas": 6, "topik": "Presentasi & Berbicara", "soal": "Saat mendengarkan presentasi, kita sebaiknya …", "pilihan": ["Berbicara sendiri", "Menyimak dengan perhatian", "Bermain", "Mengabaikan"], "jawaban": 1, "pembahasan": "Menyimak dengan perhatian.", "id": "B090"}], "gratis_topik": {"4": "Membaca Pemahaman", "5": "Membaca Teks Informasi", "6": "Membaca Kritis"}};
+const KODE_HASH = ["940880063c1e90e699dd6101ad5415e2cf195124b51a1f93eb108843aa635fa1", "0938eba05dc0b64ad228525a05237ba431a15901a13015ff396148f6135f81c2", "b2daaa79b707fb50ba0f73be077c8b9305e4c5201b5c3a4a0071a530ef7257d0", "94521522461a4fe4456b4b7a9f1a5edf63312fd2455dabdcf956c6031c53c4e8", "508ee595f890387188715786a74c76af001aba938c9b96177a802cc7eec94089", "27d0126357cb8d9912543d35e353c23588b38d1a1030b823b88332d341907cbe", "99647285bc81647ba849a55fd964c68056a63f0edb45af0639569753f247c221", "281a5b73d2c4083f4f2f3910ec27a965212407ba6ab6cb5f466c2e97a154e5d9", "a4516b7e031b1767bc7cb6acb799e4ecbb30319636648ff4b0df62eb66e35a2c", "1712868cfb0579172e6e50501fe7a3339c9839f28cfd0ab8bd8583cbeebb04f1", "8b711fd3199992464ec5bf8dce58367e79c94c7c5b79775295ba6aa507ace7ed", "2c2b24fbde61fa0902fa7a6e2f055d154f92d7d05d23e79d103c0fcd594a2853", "288df2badc9371823505ebe6e36d5172bf6292327d348c8d4ead4aa968264457", "adec9dc58a6a64cdd6144c7f498fa0a91558adde3f4416708c2dbed03971eb03", "f1b91892594956d7229d5d7dafb12244fa2c790d91af4ae9b8e9f24179055a66", "934fd97bf9aecea33bed0a95a982f7c74f54ad31091dd43e586223a686162208", "1263a62f7604f30e97bedc8538f72dd4e8cd74f0e0f2801b9ac8cbb087fa4e55", "d663a6a6b264c04594ddf81985ab0aae50f88ec624ecdbf1c4c820bcafffb5c0", "c9d75c9643c32f55717f180f95529a12bdb2ea1f6396a31f12104b11a741abf8", "69cf714e95e94b78b1b48f38276f16c73fea1ce707e46640e58771ac01d641d1"];
+const HARGA = "Rp29.000";
+const LINK_BELI = "https://linktr.ee/awwanmahda";
+const FAKTA = {
+  "4": "Tips membaca: baca judul dulu, lalu cari kalimat yang paling penting di tiap paragraf.",
+  "5": "Tips menulis: buat kerangka 3 bagian — pembuka, isi, penutup — sebelum menulis karangan.",
+  "6": "Tips membaca kritis: bedakan fakta dan opini, lalu catat alasanmu dengan sopan."
+};
+let terbuka = localStorage.getItem("bindosd_terbuka") === "1";
+let kelasAktif = 4;
+let progres = {};
+try { progres = JSON.parse(localStorage.getItem("bindosd_progres") || "{}"); } catch(e){ progres = {}; }
+const app = document.getElementById("app");
+
+async function sha256hex(str){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+  }
+  return sha256js(str);
+}
+function sha256js(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bytes=[]; const utf8=unescape(encodeURIComponent(ascii));
+  for(let i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i));
+  const bitLen=bytes.length*8; bytes.push(0x80);
+  while((bytes.length%64)!==56) bytes.push(0);
+  for(let i=7;i>=0;i--) bytes.push(Math.floor(bitLen/Math.pow(2,i*8))%256);
+  for(let b=0;b<bytes.length;b+=64){
+    const w=new Array(64);
+    for(let t=0;t<16;t++) w[t]=(bytes[b+t*4]<<24)|(bytes[b+t*4+1]<<16)|(bytes[b+t*4+2]<<8)|bytes[b+t*4+3];
+    for(let t=16;t<64;t++){const s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);const s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0;}
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25);const ch=(e&f)^(~e&g);const t1=(h+S1+ch+K[t]+w[t])|0;const S0=rr(a,2)^rr(a,13)^rr(a,22);const mj=(a&bb)^(a&c)^(bb&c);const t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+    H=[(H[0]+a)|0,(H[1]+bb)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+
+function simpan(){ localStorage.setItem("bindosd_progres", JSON.stringify(progres)); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function soalKelas(k){ return DATA.soal.filter(s => s.kelas === k); }
+function topikKelas(k){
+  const out = [];
+  soalKelas(k).forEach(s => { if (!out.includes(s.topik)) out.push(s.topik); });
+  return out;
+}
+function gratisTopik(k, t){ return DATA.gratis_topik[String(k)] === t; }
+
+function tampilBeranda(){
+  document.getElementById("badge").textContent = terbuka ? "Akses Penuh" : "Demo Gratis";
+  document.getElementById("badge").className = "badge" + (terbuka ? " penuh" : "");
+  let h = `<div class="card"><h2>Yuk latihan membaca & menulis!</h2>
+    <p class="note">Pilih kelasmu, lalu kerjakan latihan Bahasa Indonesia per topik. Setiap soal ada pembahasannya. Topik pertama tiap kelas gratis.</p>
+    <div class="fakta"><b>Fakta seru kelas ${kelasAktif}:</b> ${esc(FAKTA[String(kelasAktif)])}</div>
+    <div class="kelas-row">${[4,5,6].map(k => `<button class="kelas-btn ${k===kelasAktif?"aktif":""}" onclick="pilihKelas(${k})">Kelas ${k}</button>`).join("")}</div>
+    <div class="tumpuk">
+      <button class="btn lebar" onclick="mulaiTryout()">⚡ Tryout Mini Gratis (6 soal)</button>
+      <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button>
+    </div></div>`;
+  topikKelas(kelasAktif).forEach((t, ti) => {
+    const kunci = !gratisTopik(kelasAktif, t) && !terbuka;
+    const p = progres[kelasAktif + "|" + t];
+    const meta = p ? `Skor terbaik: ${p.benar}/${p.total}` : `5 soal latihan`;
+    h += `<button class="topik" onclick="bukaTopik('${esc(t).replace(/'/g,"\\'")}')"><span class="info"><span class="nama">${ti+1}. ${esc(t)}</span><br><span class="meta">${meta}</span></span><span class="chip ${kunci?"kunci":"gratis"}">${kunci?"🔒 Terkunci":"Gratis"}</span></button>`;
+  });
+  if (!terbuka){
+    h += `<div class="card"><h3>Buka semua topik</h3>
+      <p class="note">Sekali bayar ${HARGA} untuk akses penuh edisi ini (kelas 4, 5, dan 6). Sudah punya kode akses? Masukkan di bawah.</p>
+      <input class="kode" id="inpKode" placeholder="Kode akses" autocomplete="off">
+      <div class="tumpuk"><button class="btn lebar" onclick="cekKode()">Aktifkan Kode</button>
+      <a class="btn ghost lebar" href="${LINK_BELI}" target="_blank" rel="noopener">Beli Kode Akses — ${HARGA}</a></div>
+      <p class="note" id="pesanKode"></p></div>`;
+  }
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function pilihKelas(k){ kelasAktif = k; tampilBeranda(); }
+
+async function cekKode(){
+  const nilai = document.getElementById("inpKode").value.trim().toUpperCase();
+  if (!nilai) return;
+  const h = await sha256hex(nilai);
+  if (KODE_HASH.includes(h)){
+    terbuka = true; localStorage.setItem("bindosd_terbuka","1"); tampilBeranda();
+  } else {
+    document.getElementById("pesanKode").textContent = "Kode tidak dikenali. Periksa kembali penulisannya.";
+  }
+}
+
+let sesi = null;
+function bukaTopik(t){
+  if (!gratisTopik(kelasAktif, t) && !terbuka){ tampilBeranda(); document.getElementById("inpKode")?.focus(); return; }
+  sesi = {judul: "Kelas " + kelasAktif + " — " + t, soal: soalKelas(kelasAktif).filter(s => s.topik === t), idx: 0, benar: 0, kunci: kelasAktif + "|" + t};
+  tampilSoal();
+}
+function acak(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function mulaiTryout(){
+  const bebas = soalKelas(kelasAktif).filter(s => gratisTopik(kelasAktif, s.topik) || terbuka);
+  sesi = {judul: "Tryout Mini Kelas " + kelasAktif, soal: acak(bebas).slice(0, 6), idx: 0, benar: 0};
+  tampilSoal();
+}
+
+function tampilSoal(){
+  const q = sesi.soal[sesi.idx];
+  let h = `<div class="card"><h3>${esc(sesi.judul)}</h3>
+    <p class="note">Soal ${sesi.idx+1} dari ${sesi.soal.length}</p>
+    <div class="bar"><i style="width:${(sesi.idx/sesi.soal.length)*100}%"></i></div>
+    <p class="soal-teks">${esc(q.soal)}</p><div id="opsi">`;
+  q.pilihan.forEach((o, i) => { h += `<button class="opsi" onclick="jawab(${i})">${"ABCD"[i]}. ${esc(o)}</button>`; });
+  h += `</div><div id="pembahasan"></div>
+    <div class="tumpuk"><button class="btn ghost lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+function jawab(i){
+  const q = sesi.soal[sesi.idx];
+  const benar = i === q.jawaban;
+  if (benar) sesi.benar++;
+  document.querySelectorAll(".opsi").forEach((el, j) => {
+    el.disabled = true;
+    if (j === q.jawaban) el.classList.add("benar");
+    else if (j === i) el.classList.add("salah");
+  });
+  const terakhir = sesi.idx === sesi.soal.length - 1;
+  document.getElementById("pembahasan").innerHTML =
+    `<div class="pembahasan"><b>${benar ? "✅ Benar!" : "❌ Belum tepat."}</b> Jawaban: ${"ABCD"[q.jawaban]}. ${esc(q.pilihan[q.jawaban])}<br>${esc(q.pembahasan)}</div>
+     <div class="tumpuk"><button class="btn lebar" onclick="${terakhir ? "selesai()" : "lanjut()"}">${terakhir ? "Lihat Hasil" : "Soal Berikutnya"}</button></div>`;
+}
+function lanjut(){ sesi.idx++; tampilSoal(); }
+
+function selesai(){
+  const total = sesi.soal.length, benar = sesi.benar;
+  if (sesi.kunci){
+    const lama = progres[sesi.kunci];
+    if (!lama || benar > lama.benar) progres[sesi.kunci] = {benar, total};
+    simpan();
+  }
+  const persen = Math.round(benar/total*100);
+  const bintang = persen >= 80 ? "⭐⭐⭐" : persen >= 50 ? "⭐⭐" : "⭐";
+  app.innerHTML = `<div class="card"><h2 style="text-align:center">${esc(sesi.judul)} Selesai</h2>
+    <div class="bintang">${bintang}</div>
+    <div class="skor-besar">${benar}/${total}</div>
+    <p class="note" style="text-align:center">Skor ${persen}% — ${persen>=80?"hebat, kamu menguasai topik ini!":persen>=50?"bagus, ulangi soal yang salah ya.":"tidak apa-apa, coba lagi pelan-pelan ya."}</p>
+    <div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button>
+    <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+function tampilAnalisis(){
+  let h = `<div class="card"><h2>📊 Kemajuanku — Kelas ${kelasAktif}</h2><p class="note">Skor terbaikmu di tiap topik. Bar merah atau kuning artinya topik itu perlu diulang.</p></div>`;
+  topikKelas(kelasAktif).forEach(t => {
+    const p = progres[kelasAktif + "|" + t];
+    const pct = p ? Math.round(p.benar/p.total*100) : 0;
+    const kelas = !p ? "" : pct >= 80 ? "ok" : pct >= 50 ? "warn" : "low";
+    h += `<div class="card" style="padding:12px 16px"><b>${esc(t)}</b><div class="note">${p ? `Skor terbaik ${p.benar}/${p.total} (${pct}%)` : "Belum dikerjakan"}</div><div class="bar ${kelas}"><i style="width:${pct}%"></i></div></div>`;
+  });
+  h += `<div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+tampilBeranda();
+if ("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
